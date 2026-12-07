@@ -12,7 +12,7 @@
 <body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="../index.html">Sabbir Hossain Khan</a>
-  <nav><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../assets/Sabbir_Hossain_Khan_CV.pdf">CV</a><a href="../index.html#contact">Contact</a></nav>
+  <nav><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a class="cvlink" style="display:none" href="../assets/Sabbir_Hossain_Khan_CV.pdf">CV</a><a href="../index.html#contact">Contact</a></nav>
 </div></header>
 <main class="wrap">
 <div class="crumb"><a href="../index.html#projects">&larr; All projects</a></div>
@@ -23,7 +23,7 @@
 
 <h2>Overview</h2>
 <p>Nuclear plants reject heat to a river, lake or sea. As that water warms, for example with climate change, the condenser runs at a higher pressure, and the turbines produce less work from the same steam. This capstone built a model of a pressurized-water reactor (PWR) plant's secondary circuit to quantify the effect.</p>
-<figure class="fig"><img src="../images/capstone/01-plant-schematic.png" alt="Secondary (Rankine) cycle of the PWR plant modelled." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/capstone/01-plant-schematic.png</div><figcaption>Secondary (Rankine) cycle of the PWR plant modelled.</figcaption></figure>
+<figure class="fig"><img src="../images/capstone/00-cycle-schematic.svg" alt="Secondary (Rankine) cycle of the PWR plant modelled (my own simplified schematic)." onerror="this.parentElement.style.display='none'"><figcaption>Secondary (Rankine) cycle of the PWR plant modelled (my own simplified schematic).</figcaption></figure>
 
 <h2>Approach</h2>
 <p>I wrote a Python heat-balance model covering the high- and low-pressure turbines, the moisture separator and reheater, five feedwater heaters, the deaerator, the condenser and the pumps. Mass and energy balances were applied to every component across 36 cycle states:</p>
@@ -42,6 +42,7 @@
 </article>
 <p style="margin-top:40px"><a href="../index.html#projects">&larr; Back to all projects</a></p>
 </main>
+<script>fetch(document.querySelector('a.cvlink').href,{method:'HEAD'}).then(r=>{if(r.ok)document.querySelectorAll('a.cvlink').forEach(a=>a.style.display='')}).catch(()=>{});</script>
 <footer><div class="wrap">
   <span>&copy; 2026 Sabbir Hossain Khan</span>
   <span><a href="mailto:skhan143@hawk.illinoistech.edu">Email</a> &middot; <a href="https://www.linkedin.com/in/sabbir-hossain-khan-6876b027a">LinkedIn</a> &middot; <a href="https://github.com/sabbirkhan125">GitHub</a></span>

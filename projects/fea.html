@@ -12,7 +12,7 @@
 <body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="../index.html">Sabbir Hossain Khan</a>
-  <nav><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../assets/Sabbir_Hossain_Khan_CV.pdf">CV</a><a href="../index.html#contact">Contact</a></nav>
+  <nav><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a class="cvlink" style="display:none" href="../assets/Sabbir_Hossain_Khan_CV.pdf">CV</a><a href="../index.html#contact">Contact</a></nav>
 </div></header>
 <main class="wrap">
 <div class="crumb"><a href="../index.html#projects">&larr; All projects</a></div>
@@ -25,21 +25,21 @@
 <p>An aluminum–steel bar fixed at both ends and loaded along its length cannot be solved with equilibrium alone. I solved it three ways: the exact compatibility method, 1-D bar elements, and ANSYS.</p>
 <div class="eq">\[\sum_i \frac{N_i L_i}{E_i A_i} = 0 \quad\text{(compatibility)}, \qquad \mathbf{k}_e = \frac{EA}{L}\begin{bmatrix}1 & -1\\ -1 & 1\end{bmatrix}, \qquad \mathbf{K}\mathbf{u} = \mathbf{F}\]</div>
 <div class="keyres"><div><div class="v">&lt; 0.1%</div><div class="l">difference between the three methods</div></div><div><div class="v">20.1 / 11.9 kip</div><div class="l">support reactions</div></div><div><div class="v">0.0033 in</div><div class="l">joint displacement</div></div></div>
-<figure class="fig"><img src="../images/fea/01-bar-deformation.png" alt="Axial deformation of the composite bar in ANSYS." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/fea/01-bar-deformation.png</div><figcaption>Axial deformation of the composite bar in ANSYS.</figcaption></figure>
+<figure class="fig"><img src="../images/fea/01-bar-deformation.png" alt="Axial deformation of the composite bar in ANSYS." onerror="this.parentElement.style.display='none'"><figcaption>Axial deformation of the composite bar in ANSYS.</figcaption></figure>
 
 <h2>2. Timber truss bridge and optimization</h2>
 <p>I modelled a timber Pratt truss with half-symmetry to reduce model size, traced the load path, and checked member forces (2.1 kN tension to 5.3 kN compression). Each member uses the 2-D truss element with a coordinate transformation:</p>
 <div class="eq">\[\mathbf{k}_e = \frac{EA}{L}\begin{bmatrix} c^2 & cs & -c^2 & -cs\\ cs & s^2 & -cs & -s^2\\ -c^2 & -cs & c^2 & cs\\ -cs & -s^2 & cs & s^2\end{bmatrix}, \quad c=\cos\theta,\ s=\sin\theta\]</div>
-<div class="figrow"><figure class="fig"><img src="../images/fea/02-truss-model.png" alt="Half-symmetry truss model." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/fea/02-truss-model.png</div><figcaption>Half-symmetry truss model.</figcaption></figure><figure class="fig"><img src="../images/fea/03-truss-stress.png" alt="Axial force in the truss members (N): 2.1 kN tension to 5.3 kN compression." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/fea/03-truss-stress.png</div><figcaption>Axial force in the truss members (N): 2.1 kN tension to 5.3 kN compression.</figcaption></figure></div>
+<div class="figrow"><figure class="fig"><img src="../images/fea/02-truss-model.png" alt="Half-symmetry truss model." onerror="this.parentElement.style.display='none'"><figcaption>Half-symmetry truss model.</figcaption></figure><figure class="fig"><img src="../images/fea/03-truss-stress.png" alt="Axial force in the truss members (N): 2.1 kN tension to 5.3 kN compression." onerror="this.parentElement.style.display='none'"><figcaption>Axial force in the truss members (N): 2.1 kN tension to 5.3 kN compression.</figcaption></figure></div>
 <ul>
 <li>The peak compressive stress of 331 MPa was far beyond what wood can carry: the 4 &times; 4 mm members were undersized.</li>
 <li>A multi-objective genetic algorithm (MOGA, 10,596 designs) on the truss geometry improved deflection by only 0.36%, showing that member size, not shape, controls the performance.</li>
 </ul>
-<figure class="fig"><img src="../images/fea/04-moga-tradeoff.png" alt="MOGA candidate designs from DesignXplorer." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/fea/04-moga-tradeoff.png</div><figcaption>MOGA candidate designs from DesignXplorer.</figcaption></figure>
+<figure class="fig"><img src="../images/fea/04-moga-tradeoff.png" alt="MOGA candidate designs from DesignXplorer." onerror="this.parentElement.style.display='none'"><figcaption>MOGA candidate designs from DesignXplorer.</figcaption></figure>
 
 <h2>3. Aluminum bike frame</h2>
 <p>A 3D aluminum frame (24 mm tubes, 2 mm wall) under rider, handlebar and pedal loads was modelled with 12-DOF frame elements, which combine axial, bending and torsional stiffness (\(EA/L\), \(EI\), \(GJ/L\)).</p>
-<div class="figrow"><figure class="fig"><img src="../images/fea/05-bike-frame-model.png" alt="Frame model and loads." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/fea/05-bike-frame-model.png</div><figcaption>Frame model and loads.</figcaption></figure><figure class="fig"><img src="../images/fea/06-bike-frame-stress.png" alt="Maximum combined stress in the frame (MPa)." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/fea/06-bike-frame-stress.png</div><figcaption>Maximum combined stress in the frame (MPa).</figcaption></figure></div>
+<div class="figrow"><figure class="fig"><img src="../images/fea/05-bike-frame-model.png" alt="Frame model and loads." onerror="this.parentElement.style.display='none'"><figcaption>Frame model and loads.</figcaption></figure><figure class="fig"><img src="../images/fea/06-bike-frame-stress.png" alt="Maximum combined stress in the frame (MPa)." onerror="this.parentElement.style.display='none'"><figcaption>Maximum combined stress in the frame (MPa).</figcaption></figure></div>
 <ul>
 <li>Maximum deflection of 0.21 mm and a safety factor above 6: the frame is over-designed.</li>
 <li>I proposed lightening it with butted tubes and by sizing each tube for its main load: axial stiffness (EA) or bending stiffness (EI).</li>
@@ -48,6 +48,7 @@
 </article>
 <p style="margin-top:40px"><a href="../index.html#projects">&larr; Back to all projects</a></p>
 </main>
+<script>fetch(document.querySelector('a.cvlink').href,{method:'HEAD'}).then(r=>{if(r.ok)document.querySelectorAll('a.cvlink').forEach(a=>a.style.display='')}).catch(()=>{});</script>
 <footer><div class="wrap">
   <span>&copy; 2026 Sabbir Hossain Khan</span>
   <span><a href="mailto:skhan143@hawk.illinoistech.edu">Email</a> &middot; <a href="https://www.linkedin.com/in/sabbir-hossain-khan-6876b027a">LinkedIn</a> &middot; <a href="https://github.com/sabbirkhan125">GitHub</a></span>

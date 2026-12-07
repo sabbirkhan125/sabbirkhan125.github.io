@@ -12,7 +12,7 @@
 <body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="../index.html">Sabbir Hossain Khan</a>
-  <nav><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../assets/Sabbir_Hossain_Khan_CV.pdf">CV</a><a href="../index.html#contact">Contact</a></nav>
+  <nav><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a class="cvlink" style="display:none" href="../assets/Sabbir_Hossain_Khan_CV.pdf">CV</a><a href="../index.html#contact">Contact</a></nav>
 </div></header>
 <main class="wrap">
 <div class="crumb"><a href="../index.html#projects">&larr; All projects</a></div>
@@ -32,10 +32,10 @@
 <div class="eq">\[n = \frac{S_y}{\sigma_{vM,\max}} \ge 2\]</div>
 <p>Natural frequencies were found with a pre-stressed modal analysis, where the stress from spinning stiffens the blades:</p>
 <div class="eq">\[\big[\mathbf{K} + \mathbf{K}_{\sigma}(\omega)\big]\boldsymbol\phi = \omega_n^{2}\,\mathbf{M}\,\boldsymbol\phi\]</div>
-<div class="figrow"><figure class="fig"><img src="../images/bladed-disk/01-geometry.png" alt="One blade sector (DesignModeler)." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/bladed-disk/01-geometry.png</div><figcaption>One blade sector (DesignModeler).</figcaption></figure><figure class="fig"><img src="../images/bladed-disk/02-mesh-cyclic.png" alt="Cyclic symmetry regions on the blade sector." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/bladed-disk/02-mesh-cyclic.png</div><figcaption>Cyclic symmetry regions on the blade sector.</figcaption></figure></div>
+<div class="figrow"><figure class="fig"><img src="../images/bladed-disk/01-geometry.png" alt="One blade sector (DesignModeler)." onerror="this.parentElement.style.display='none'"><figcaption>One blade sector (DesignModeler).</figcaption></figure><figure class="fig"><img src="../images/bladed-disk/02-mesh-cyclic.png" alt="Cyclic symmetry regions on the blade sector." onerror="this.parentElement.style.display='none'"><figcaption>Cyclic symmetry regions on the blade sector.</figcaption></figure></div>
 <h3>Design study</h3>
 <p>I added a lightening hole, resized the blade tip, and ran a 12-point parametric study of blade width with a DesignXplorer response surface to trade off weight, stress and deflection.</p>
-<figure class="fig"><img src="../images/bladed-disk/06-response-surface.png" alt="DesignXplorer candidate points from the blade-width study (mass, safety factor, stress, deflection)." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/bladed-disk/06-response-surface.png</div><figcaption>DesignXplorer candidate points from the blade-width study (mass, safety factor, stress, deflection).</figcaption></figure>
+<figure class="fig"><img src="../images/bladed-disk/06-response-surface.png" alt="DesignXplorer candidate points from the blade-width study (mass, safety factor, stress, deflection)." onerror="this.parentElement.style.display='none'"><figcaption>DesignXplorer candidate points from the blade-width study (mass, safety factor, stress, deflection).</figcaption></figure>
 
 <h2>Results</h2>
 <table>
@@ -45,13 +45,13 @@
 <tr><td>Blade-tip deflection</td><td>0.0106 in</td><td>0.043 in</td></tr>
 <tr><td>Natural frequencies, modes 1&ndash;4</td><td>115, 213, 282, 408 Hz</td><td>133, 303, 330, 462 Hz</td></tr>
 </table>
-<div class="figrow"><figure class="fig"><img src="../images/bladed-disk/03-stress-4500rpm.png" alt="Von Mises stress at 4,500 rpm." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/bladed-disk/03-stress-4500rpm.png</div><figcaption>Von Mises stress at 4,500 rpm.</figcaption></figure><figure class="fig"><img src="../images/bladed-disk/04-deformation-4500rpm.png" alt="Total deformation at 4,500 rpm." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/bladed-disk/04-deformation-4500rpm.png</div><figcaption>Total deformation at 4,500 rpm.</figcaption></figure></div>
+<div class="figrow"><figure class="fig"><img src="../images/bladed-disk/03-stress-4500rpm.png" alt="Von Mises stress at 4,500 rpm." onerror="this.parentElement.style.display='none'"><figcaption>Von Mises stress at 4,500 rpm.</figcaption></figure><figure class="fig"><img src="../images/bladed-disk/04-deformation-4500rpm.png" alt="Total deformation at 4,500 rpm." onerror="this.parentElement.style.display='none'"><figcaption>Total deformation at 4,500 rpm.</figcaption></figure></div>
 <ul>
 <li>The final design met every limit with 11% less weight.</li>
 <li>Doubling the speed raised stress and deflection about fourfold (15,310 &times; 4 &asymp; 61,240 psi), confirming the \(\omega^2\) scaling.</li>
 <li>Natural frequencies rose about 16% at 9,000 rpm because of spin stiffening.</li>
 </ul>
-<figure class="fig"><img src="../images/bladed-disk/05-mode-shapes.png" alt="Mode shapes from the pre-stressed modal analysis." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/bladed-disk/05-mode-shapes.png</div><figcaption>Mode shapes from the pre-stressed modal analysis.</figcaption></figure>
+<figure class="fig"><img src="../images/bladed-disk/05-mode-shapes.png" alt="Mode shapes from the pre-stressed modal analysis." onerror="this.parentElement.style.display='none'"><figcaption>Mode shapes from the pre-stressed modal analysis.</figcaption></figure>
 
 <h2>Review note and what I learned</h2>
 <p class="note">On reviewing the solver input files, I found that the cyclic symmetry was set up for 36 sectors (10&deg; each), while the assignment's disk has 24 blades (15&deg; sectors). The results above are therefore for a 36-sector model. A wider sector gives a larger hub section per blade, so the deflection, stress and frequencies will shift, and I plan to re-run the study with the correct 15&deg; sector.</p>
@@ -66,6 +66,7 @@
 </article>
 <p style="margin-top:40px"><a href="../index.html#projects">&larr; Back to all projects</a></p>
 </main>
+<script>fetch(document.querySelector('a.cvlink').href,{method:'HEAD'}).then(r=>{if(r.ok)document.querySelectorAll('a.cvlink').forEach(a=>a.style.display='')}).catch(()=>{});</script>
 <footer><div class="wrap">
   <span>&copy; 2026 Sabbir Hossain Khan</span>
   <span><a href="mailto:skhan143@hawk.illinoistech.edu">Email</a> &middot; <a href="https://www.linkedin.com/in/sabbir-hossain-khan-6876b027a">LinkedIn</a> &middot; <a href="https://github.com/sabbirkhan125">GitHub</a></span>

@@ -12,7 +12,7 @@
 <body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="../index.html">Sabbir Hossain Khan</a>
-  <nav><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../assets/Sabbir_Hossain_Khan_CV.pdf">CV</a><a href="../index.html#contact">Contact</a></nav>
+  <nav><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a class="cvlink" style="display:none" href="../assets/Sabbir_Hossain_Khan_CV.pdf">CV</a><a href="../index.html#contact">Contact</a></nav>
 </div></header>
 <main class="wrap">
 <div class="crumb"><a href="../index.html#projects">&larr; All projects</a></div>
@@ -30,16 +30,16 @@
 <div class="eq">\[\left(\mathbf{K} - \omega_n^{2}\mathbf{M}\right)\boldsymbol\phi = \mathbf{0}\]</div>
 <p><b>Transient structural analysis</b>: response to a ball impact modelled as a 2 kN force applied over 1 ms:</p>
 <div class="eq">\[\mathbf{M}\ddot{\mathbf{x}} + \mathbf{C}\dot{\mathbf{x}} + \mathbf{K}\mathbf{x} = \mathbf{F}(t), \qquad F(t) = \begin{cases} 2\ \text{kN} & 0 \le t \le 1\ \text{ms} \\ 0 & t > 1\ \text{ms} \end{cases}\]</div>
-<div class="figrow"><figure class="fig"><img src="../images/helmet/01-cad.png" alt="Helmet shell and EPS liner (SolidWorks)." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/helmet/01-cad.png</div><figcaption>Helmet shell and EPS liner (SolidWorks).</figcaption></figure><figure class="fig"><img src="../images/helmet/02-mesh.png" alt="Finite element mesh, about 122,000 elements." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/helmet/02-mesh.png</div><figcaption>Finite element mesh, about 122,000 elements.</figcaption></figure></div>
+<div class="figrow"><figure class="fig"><img src="../images/helmet/01-cad.png" alt="Helmet shell and EPS liner (SolidWorks)." onerror="this.parentElement.style.display='none'"><figcaption>Helmet shell and EPS liner (SolidWorks).</figcaption></figure><figure class="fig"><img src="../images/helmet/02-mesh.png" alt="Finite element mesh, about 122,000 elements." onerror="this.parentElement.style.display='none'"><figcaption>Finite element mesh, about 122,000 elements.</figcaption></figure></div>
 
 <h2>Results</h2>
-<div class="figrow"><figure class="fig"><img src="../images/helmet/03-mode1.png" alt="First bending mode shape." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/helmet/03-mode1.png</div><figcaption>First bending mode shape.</figcaption></figure><figure class="fig"><img src="../images/helmet/04-impact-deformation.png" alt="Total deformation after the impact." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/helmet/04-impact-deformation.png</div><figcaption>Total deformation after the impact.</figcaption></figure></div>
+<div class="figrow"><figure class="fig"><img src="../images/helmet/03-mode1.png" alt="First bending mode shape." onerror="this.parentElement.style.display='none'"><figcaption>First bending mode shape.</figcaption></figure><figure class="fig"><img src="../images/helmet/04-impact-deformation.png" alt="Total deformation after the impact." onerror="this.parentElement.style.display='none'"><figcaption>Total deformation after the impact.</figcaption></figure></div>
 <ul>
 <li>The first six natural frequencies were similar for all densities, so liner density mainly changes the impact response rather than the vibration modes.</li>
 <li>Denser liners (50 to 60 kg/m&sup3;) reduced peak head acceleration by up to 10% compared with 35 kg/m&sup3;.</li>
 <li>The 50 kg/m&sup3; liner damped the response fastest.</li>
 </ul>
-<figure class="fig"><img src="../images/helmet/05-acceleration.png" alt="Acceleration response for the four foam densities." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/helmet/05-acceleration.png</div><figcaption>Acceleration response for the four foam densities.</figcaption></figure>
+<figure class="fig"><img src="../images/helmet/05-acceleration.png" alt="Acceleration response for the four foam densities." onerror="this.parentElement.style.display='none'"><figcaption>Acceleration response for the four foam densities.</figcaption></figure>
 
 <h2>Limitations and what I would do differently</h2>
 <p>Looking back, the impact model was simplified: a linear-elastic foam and an applied force instead of a moving ball. I would now use a crushable-foam material model, an explicit dynamics simulation of a real ball strike, and validate the result with a drop test. An experimental validation plan with an impact hammer and vibration shaker was prepared to check the simulated natural frequencies.</p>
@@ -47,6 +47,7 @@
 </article>
 <p style="margin-top:40px"><a href="../index.html#projects">&larr; Back to all projects</a></p>
 </main>
+<script>fetch(document.querySelector('a.cvlink').href,{method:'HEAD'}).then(r=>{if(r.ok)document.querySelectorAll('a.cvlink').forEach(a=>a.style.display='')}).catch(()=>{});</script>
 <footer><div class="wrap">
   <span>&copy; 2026 Sabbir Hossain Khan</span>
   <span><a href="mailto:skhan143@hawk.illinoistech.edu">Email</a> &middot; <a href="https://www.linkedin.com/in/sabbir-hossain-khan-6876b027a">LinkedIn</a> &middot; <a href="https://github.com/sabbirkhan125">GitHub</a></span>
