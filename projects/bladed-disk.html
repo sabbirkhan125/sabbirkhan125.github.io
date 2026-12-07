@@ -53,8 +53,15 @@
 </ul>
 <figure class="fig"><img src="../images/bladed-disk/05-mode-shapes.png" alt="Mode shapes from the pre-stressed modal analysis." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/bladed-disk/05-mode-shapes.png</div><figcaption>Mode shapes from the pre-stressed modal analysis.</figcaption></figure>
 
-<h2>What I learned</h2>
-<p>The parametric study showed that the narrowest blade tested (3.0 in) also met every limit (safety factor 2.71, 0.0099 in deflection) and was about 4% lighter than the design we chose. Next time I would pick the lightest feasible point from the study and add a frequency margin check against the rotation speed.</p>
+<h2>Review note and what I learned</h2>
+<p class="note">On reviewing the solver input files, I found that the cyclic symmetry was set up for 36 sectors (10&deg; each), while the assignment's disk has 24 blades (15&deg; sectors). The results above are therefore for a 36-sector model. A wider sector gives a larger hub section per blade, so the deflection, stress and frequencies will shift, and I plan to re-run the study with the correct 15&deg; sector.</p>
+<p>Lessons from this project:</p>
+<ul>
+<li><b>Check the model setup against the specification</b>, not just the results against the limits. All the outputs looked reasonable, and the sector count was only visible in the solver input.</li>
+<li><b>Pick the lightest feasible design point.</b> The parametric study showed that the narrowest blade tested (3.0 in) also met every limit (safety factor 2.71, 0.0099 in deflection) and was about 4% lighter than the design we chose.</li>
+<li><b>Check mesh convergence.</b> The student license limited the mesh, so the next study should confirm that the peak stress no longer changes with refinement.</li>
+<li><b>Add a frequency margin check</b> against the rotation speed.</li>
+</ul>
 
 </article>
 <p style="margin-top:40px"><a href="../index.html#projects">&larr; Back to all projects</a></p>

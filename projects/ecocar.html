@@ -71,16 +71,28 @@
 <ul>
 <li>The full 10-step sequence ran in desktop simulation, stepping through Park, Neutral, Drive and repeated Reverse/Drive transitions.</li>
 <li>With a large torque request in Park and Neutral, the command stayed at zero, as required.</li>
-<li>In Drive, the command rose at its slew limit and tracked the request within the motor limit.</li>
+<li>In Drive, the command rose at its slew limit and stayed within the motor limit.</li>
 <li>The "torque not met" flag stayed off for the whole run, so there were no false alarms in normal operation.</li>
-<li>Remaining work: test cases longer than 10 s to show the flag setting, and cleaner Test Manager reporting (signal mapping, model paths, unlinked fields).</li>
 </ul>
 
-<h2>What I learned and next steps</h2>
-<p>Writing requirements precisely enough to test them exposed details that were only implicit in the model, such as the order of operations and how the monitor should reset. Next steps:</p>
+<h3>Finding: wrong-direction torque after a gear change</h3>
+<p>The test plots showed something the assertions did not flag. For about a second after every shift between Drive and Reverse, the torque command had the <b>wrong sign</b>: negative torque right after shifting into Drive, and positive torque right after shifting into Reverse.</p>
+<p><b>Root cause.</b> Tracing the model showed that the drive and reverse branches both run all the time, and their rate limiters are never reset. While the car is in Reverse, the drive branch keeps tracking the sign-flipped request \(g \cdot \tau_{req} = -\tau_{req}\). When the driver shifts back to Drive, the output switches to that stale value and only ramps back at the drive slew rate:</p>
+<div class="eq">\[\tau_{cmd}(t_{shift}^{+}) = \tau_D(t_{shift}^{-}) \approx -\tau_{req} \quad\text{instead of}\quad 0\]</div>
+<p><b>Why the tests passed.</b> Every assertion checked only an upper bound, such as \(\tau_{cmd} \le \tau_{lim}\), and a large negative command satisfies all of them.</p>
+<p><b>Proposed fix.</b></p>
 <ul>
-<li>Fix the harness signal mapping and run the full sequence to a pass/fail report.</li>
-<li>Add dynamic scenarios: pedal tip-in and tip-out, gear changes while moving, derate during acceleration.</li>
+<li>Reset each branch's rate limiter on a gear change, or hold the inactive branch at zero.</li>
+<li>Add gear-aware sign checks:</li>
+</ul>
+<div class="eq">\[g = +1 \Rightarrow \tau_{cmd} \ge 0, \qquad g = -1 \Rightarrow \tau_{cmd} \le 0, \qquad |\tau_{cmd}| \le \tau_{lim}\]</div>
+
+<h2>What I learned and next steps</h2>
+<p>The biggest lesson: an assertion only checks what you thought to check. One-sided bounds looked complete in the requirements table, but they missed the most safety-relevant failure: torque in the wrong direction. Writing requirements precisely enough to test them also exposed details that were only implicit in the model, such as the order of operations and how the monitor resets. Next steps:</p>
+<ul>
+<li>Implement the branch reset and sign assertions, and add a gear-change test that fails on the current model and passes after the fix.</li>
+<li>Run tests longer than 10 s to show the monitor flag setting, and produce a clean pass/fail report in Test Manager.</li>
+<li>Add dynamic scenarios: pedal tip-in and tip-out, shifting while moving, derating during acceleration.</li>
 <li>Move the same tests to software-in-the-loop and hardware-in-the-loop on the team's real-time target.</li>
 </ul>
 
