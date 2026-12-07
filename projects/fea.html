@@ -24,7 +24,8 @@
 <h2>1. Statically indeterminate composite bar</h2>
 <p>An aluminum–steel bar fixed at both ends and loaded along its length cannot be solved with equilibrium alone. I solved it three ways: the exact compatibility method, 1-D bar elements, and ANSYS.</p>
 <div class="eq">\[\sum_i \frac{N_i L_i}{E_i A_i} = 0 \quad\text{(compatibility)}, \qquad \mathbf{k}_e = \frac{EA}{L}\begin{bmatrix}1 & -1\\ -1 & 1\end{bmatrix}, \qquad \mathbf{K}\mathbf{u} = \mathbf{F}\]</div>
-<div class="keyres"><div><div class="v">&lt; 0.1%</div><div class="l">difference between the three methods</div></div><div><div class="v">20.1 / 11.9 kip</div><div class="l">support reactions</div></div><div><div class="v">0.0033 in</div><div class="l">joint displacement</div></div></div>
+<div class="keyres"><div><div class="v">&lt; 0.2%</div><div class="l">difference between the three methods</div></div><div><div class="v">11.9 / 20.1 kip</div><div class="l">reactions at A / D</div></div><div><div class="v">0.0033 in</div><div class="l">displacement at joint C</div></div></div>
+<p>The stiffer steel side carries most of the load, so support D takes about 20 kip.</p>
 <figure class="fig"><img src="../images/fea/01-bar-deformation.png" alt="Axial deformation of the composite bar in ANSYS." onerror="this.parentElement.style.display='none'"><figcaption>Axial deformation of the composite bar in ANSYS.</figcaption></figure>
 
 <h2>2. Timber truss bridge and optimization</h2>
@@ -33,6 +34,7 @@
 <div class="figrow"><figure class="fig"><img src="../images/fea/02-truss-model.png" alt="Half-symmetry truss model." onerror="this.parentElement.style.display='none'"><figcaption>Half-symmetry truss model.</figcaption></figure><figure class="fig"><img src="../images/fea/03-truss-stress.png" alt="Axial force in the truss members (N): 2.1 kN tension to 5.3 kN compression." onerror="this.parentElement.style.display='none'"><figcaption>Axial force in the truss members (N): 2.1 kN tension to 5.3 kN compression.</figcaption></figure></div>
 <ul>
 <li>The peak compressive stress of 331 MPa was far beyond what wood can carry: the 4 &times; 4 mm members were undersized.</li>
+<li>My MATLAB stiffness-method model of the full bridge, with 1.5 kN at each interior node, reaches the same conclusion: a peak stress of 281 MPa and 86 mm deflection (<a href="https://github.com/sabbirkhan125/fem-matlab-solvers">code</a>).</li>
 <li>A multi-objective genetic algorithm (MOGA, 10,596 designs) on the truss geometry improved deflection by only 0.36%, showing that member size, not shape, controls the performance.</li>
 </ul>
 <figure class="fig"><img src="../images/fea/04-moga-tradeoff.png" alt="MOGA candidate designs from DesignXplorer." onerror="this.parentElement.style.display='none'"><figcaption>MOGA candidate designs from DesignXplorer.</figcaption></figure>
@@ -51,6 +53,6 @@
 <script>fetch(document.querySelector('a.cvlink').href,{method:'HEAD'}).then(r=>{if(r.ok)document.querySelectorAll('a.cvlink').forEach(a=>a.style.display='')}).catch(()=>{});</script>
 <footer><div class="wrap">
   <span>&copy; 2026 Sabbir Hossain Khan</span>
-  <span><a href="mailto:skhan143@hawk.illinoistech.edu">Email</a> &middot; <a href="https://www.linkedin.com/in/sabbir-hossain-khan-6876b027a">LinkedIn</a> &middot; <a href="https://github.com/sabbirkhan125">GitHub</a></span>
+  <span><a href="mailto:skhan143@hawk.illinoistech.edu">Email</a> &middot; <a href="https://www.linkedin.com/in/sabbir-hossain-k-6876b027a">LinkedIn</a> &middot; <a href="https://github.com/sabbirkhan125">GitHub</a></span>
 </div></footer>
 </body></html>
