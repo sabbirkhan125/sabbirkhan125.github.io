@@ -18,32 +18,67 @@
 <div class="crumb"><a href="../index.html#projects">&larr; All projects</a></div>
 <div class="tag" style="color:var(--accent-2);font-weight:600;text-transform:uppercase;font-size:13px;letter-spacing:.04em;margin-top:14px">Impact & vibration</div>
 <h1 class="ptitle">Performance Analysis of EPS Foam Densities as the Inner Liner of a Cricket Helmet</h1>
-<div class="meta"><div><b>Program</b>B.Sc. Thesis, Islamic University of Technology</div><div><b>When</b>2023</div><div><b>Supervisor</b>Prof. Md. Zahid Hossain</div><div><b>Tools</b>SolidWorks, ANSYS</div></div>
+<div class="meta"><div><b>Program</b>B.Sc. Thesis, Islamic University of Technology</div><div><b>When</b>2023</div><div><b>Team</b>Two students</div><div><b>Supervisor</b>Prof. Md. Zahid Hossain</div><div><b>Tools</b>SolidWorks, ANSYS</div></div>
 <article>
 
 <h2>Overview</h2>
-<p>Cricket batters still suffer head injuries while wearing helmets. The inner liner, usually expanded polystyrene (EPS) foam, absorbs much of the impact energy. This thesis studied how liner density, from 35 to 60 kg/m&sup3;, changes the helmet's vibration behaviour and its response to a ball impact.</p>
+<p>Cricket batters still suffer serious head injuries while wearing helmets. The inner liner, usually expanded polystyrene (EPS) foam, absorbs much of the impact energy. This thesis asked how the liner's density, from 35 to 60 kg/m&sup3;, changes the helmet's vibration behaviour and its response to a ball impact, and validated the finite element model against a physical vibration test.</p>
+<figure class="fig"><img src="../images/helmet/00-final-model.png" alt="Final CAD model used for the analysis: ABS shell with peak on a simplified headform and neck (rendered from the SolidWorks export)." onerror="this.parentElement.style.display='none'"><figcaption>Final CAD model used for the analysis: ABS shell with peak on a simplified headform and neck (rendered from the SolidWorks export).</figcaption></figure>
+<div class="keyres"><div><div class="v">2.6&ndash;12%</div><div class="l">ANSYS vs measured frequencies (4 modes)</div></div><div><div class="v">&minus;9 to &minus;11%</div><div class="l">peak head acceleration, EPS 50/60 vs EPS 35</div></div><div><div class="v">24,661</div><div class="l">elements in the final model</div></div></div>
 
-<h2>Approach</h2>
-<p>I modelled the helmet shell, EPS liner and a standard headform in SolidWorks and imported them into ANSYS. Two analyses were run for each foam density (35, 50, 55 and 60 kg/m&sup3;):</p>
+<h2>CAD model</h2>
+<p>The helmet was built in SolidWorks 2021 as an assembly: a <b>4 mm ABS shell</b> with a peak, an <b>8 mm EPS liner</b>, and a headform with a neck. Over several iterations the team moved from a detailed anatomical head to a simplified headform. The detailed face added over a thousand small surfaces that made meshing slow and unstable without changing how the shell and liner carry the impact, so the simplified geometry was used for the final analysis.</p>
+<figure class="fig"><img src="../images/helmet/06-anatomical-iteration.png" alt="Earlier design iteration: helmet shell on a detailed anatomical head (1,066 surfaces), later replaced by a simplified headform to keep the FEA tractable." onerror="this.parentElement.style.display='none'"><figcaption>Earlier design iteration: helmet shell on a detailed anatomical head (1,066 surfaces), later replaced by a simplified headform to keep the FEA tractable.</figcaption></figure>
+<div class="figrow"><figure class="fig"><img src="../images/helmet/01-cad.png" alt="Helmet shell and liner (SolidWorks)." onerror="this.parentElement.style.display='none'"><figcaption>Helmet shell and liner (SolidWorks).</figcaption></figure><figure class="fig"><img src="../images/helmet/02-mesh.png" alt="Finite element mesh." onerror="this.parentElement.style.display='none'"><figcaption>Finite element mesh.</figcaption></figure></div>
+
+<h2>Simulation setup</h2>
+<table>
+<tr><th>Part</th><th>Material</th><th>Key properties</th></tr>
+<tr><td>Shell</td><td>ABS</td><td>E = 2.39 GPa, &nu; = 0.399, &rho; = 1040 kg/m&sup3;</td></tr>
+<tr><td>Liner</td><td>EPS 35 / 50 / 60</td><td>E = 12.9 / 19.1 / 25.0 MPa</td></tr>
+<tr><td>Head</td><td>Bone (as in the thesis)</td><td>E = 19.7 GPa, &rho; = 1550 kg/m&sup3;</td></tr>
+</table>
+<p>The neck was fixed and the model meshed with a 10 mm element size (24,661 elements, 49,202 nodes). Two analyses were run for each density.</p>
 <p><b>Modal analysis</b>: natural frequencies and mode shapes from the undamped eigenproblem:</p>
 <div class="eq">\[\left(\mathbf{K} - \omega_n^{2}\mathbf{M}\right)\boldsymbol\phi = \mathbf{0}\]</div>
-<p><b>Transient structural analysis</b>: response to a ball impact modelled as a 2 kN force applied over 1 ms:</p>
-<div class="eq">\[\mathbf{M}\ddot{\mathbf{x}} + \mathbf{C}\dot{\mathbf{x}} + \mathbf{K}\mathbf{x} = \mathbf{F}(t), \qquad F(t) = \begin{cases} 2\ \text{kN} & 0 \le t \le 1\ \text{ms} \\ 0 & t > 1\ \text{ms} \end{cases}\]</div>
-<div class="figrow"><figure class="fig"><img src="../images/helmet/01-cad.png" alt="Helmet shell and EPS liner (SolidWorks)." onerror="this.parentElement.style.display='none'"><figcaption>Helmet shell and EPS liner (SolidWorks).</figcaption></figure><figure class="fig"><img src="../images/helmet/02-mesh.png" alt="Finite element mesh, about 122,000 elements." onerror="this.parentElement.style.display='none'"><figcaption>Finite element mesh, about 122,000 elements.</figcaption></figure></div>
+<p><b>Transient structural analysis</b>: the ball impact was represented as a force on the shell, sized from the impulse&ndash;momentum relation and applied as a 2 kN triangular pulse:</p>
+<div class="eq">\[\mathbf{M}\ddot{\mathbf{x}} + \mathbf{C}\dot{\mathbf{x}} + \mathbf{K}\mathbf{x} = \mathbf{F}(t), \qquad m\,\Delta v = \int F\,dt, \qquad F_{\max} = 2\ \text{kN at } t = 0.1\ \text{s (0.05 to 0.15 s)}\]</div>
+
+<h2>Experimental validation</h2>
+<p>To check the model, we tested a real ABS helmet shell (without the liner) in the IUT lab. The helmet was clamped in a vice, struck with an impact hammer, and its response measured with an accelerometer and a DT9837 vibration data-acquisition unit (4,000 Hz sampling, autospectrum). The same shell was modelled in ANSYS with a 3 mm mesh (24,193 elements).</p>
+<figure class="fig"><img src="../images/helmet/07-experiment-setup.jpg" alt="Test setup: helmet clamped in a vice, accelerometer on the shell, impact hammers, and the DT9837 data-acquisition unit." onerror="this.parentElement.style.display='none'"><figcaption>Test setup: helmet clamped in a vice, accelerometer on the shell, impact hammers, and the DT9837 data-acquisition unit.</figcaption></figure>
+<table>
+<tr><th>Mode</th><th>ANSYS (Hz)</th><th>Measured (Hz)</th><th>Difference</th></tr>
+<tr><td>1</td><td>17.5</td><td>15.6</td><td>12.0%</td></tr>
+<tr><td>2</td><td>84.2</td><td>82.1</td><td>2.6%</td></tr>
+<tr><td>3</td><td>116.4</td><td>128.9</td><td>9.7%</td></tr>
+<tr><td>4</td><td>217.4</td><td>209.4</td><td>3.8%</td></tr>
+</table>
+<p>The four measured peaks matched simulated modes to within 2.6&ndash;12%. The simulated 26.9 Hz mode was not picked up, which is expected when the accelerometer sits near a node line of that mode.</p>
 
 <h2>Results</h2>
+<table>
+<tr><th>EPS density</th><th>Modes 1&ndash;2 (Hz)</th><th>Peak total acceleration (m/s&sup2;)</th><th>Peak deformation (mm)</th></tr>
+<tr><td>35 kg/m&sup3;</td><td>216.6, 319.4</td><td>39.9</td><td>0.56</td></tr>
+<tr><td>50 kg/m&sup3;</td><td>215.9, 318.6</td><td>36.3 (&minus;9.1%)</td><td>0.55</td></tr>
+<tr><td>60 kg/m&sup3;</td><td>215.5, 318.0</td><td>35.3 (&minus;11.4%)</td><td>0.55</td></tr>
+</table>
 <div class="figrow"><figure class="fig"><img src="../images/helmet/03-mode1.png" alt="First bending mode shape." onerror="this.parentElement.style.display='none'"><figcaption>First bending mode shape.</figcaption></figure><figure class="fig"><img src="../images/helmet/04-impact-deformation.png" alt="Total deformation after the impact." onerror="this.parentElement.style.display='none'"><figcaption>Total deformation after the impact.</figcaption></figure></div>
 <ul>
-<li>The first six natural frequencies were similar for all densities, so liner density mainly changes the impact response rather than the vibration modes.</li>
-<li>Denser liners (50 to 60 kg/m&sup3;) reduced peak head acceleration by up to 10% compared with 35 kg/m&sup3;.</li>
-<li>The 50 kg/m&sup3; liner damped the response fastest.</li>
+<li>Adding the liner raised the first natural frequency from about 17 Hz (shell only) to about 216 Hz, because the foam couples the shell to the head. Liner density barely changed the first two modes.</li>
+<li>Denser liners reduced peak head acceleration: by 9.1% for EPS 50 and 11.4% for EPS 60, compared with EPS 35. EPS 50 gave the lowest directional acceleration.</li>
+<li>A fourth density, EPS 55, was also run, but on review its Young's modulus had been entered as 5 GPa instead of about 22 MPa, so those results are excluded here.</li>
 </ul>
-<figure class="fig"><img src="../images/helmet/05-acceleration.png" alt="Acceleration response for the four foam densities." onerror="this.parentElement.style.display='none'"><figcaption>Acceleration response for the four foam densities.</figcaption></figure>
+<figure class="fig"><img src="../images/helmet/05-acceleration.png" alt="Acceleration response for the foam densities." onerror="this.parentElement.style.display='none'"><figcaption>Acceleration response for the foam densities.</figcaption></figure>
 
 <h2>Limitations and what I would do differently</h2>
-<p>Looking back, the impact model was simplified: a linear-elastic foam and an applied force instead of a moving ball. I would now use a crushable-foam material model, an explicit dynamics simulation of a real ball strike, and validate the result with a drop test. An experimental validation plan with an impact hammer and vibration shaker was prepared to check the simulated natural frequencies.</p>
-
+<ul>
+<li><b>Impact model:</b> the 0.1 s force pulse is much longer than a real ball strike (about 1&ndash;2 ms), which is why peak accelerations are only about 4 g. A projectile model in explicit dynamics would capture the real event.</li>
+<li><b>Foam model:</b> EPS was treated as linear elastic. A crushable-foam material model is needed to capture how the liner absorbs energy by crushing.</li>
+<li><b>Input checking:</b> the EPS 55 error showed the value of checking material inputs against the trend of the other densities before running a study.</li>
+<li><b>Next steps:</b> validate the full helmet with liner against drop tests to the BS 7928 cricket helmet standard.</li>
+</ul>
+<p class="note">The headform geometry is based on an open-source IS 7692 headform model.</p>
 </article>
 <p style="margin-top:40px"><a href="../index.html#projects">&larr; Back to all projects</a></p>
 </main>
