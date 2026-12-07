@@ -32,10 +32,10 @@
 <div class="eq">\[n = \frac{S_y}{\sigma_{vM,\max}} \ge 2\]</div>
 <p>Natural frequencies were found with a pre-stressed modal analysis, where the stress from spinning stiffens the blades:</p>
 <div class="eq">\[\big[\mathbf{K} + \mathbf{K}_{\sigma}(\omega)\big]\boldsymbol\phi = \omega_n^{2}\,\mathbf{M}\,\boldsymbol\phi\]</div>
-<div class="figrow"><figure class="fig"><img src="../images/bladed-disk/01-geometry.png" alt="One blade sector (DesignModeler)." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/bladed-disk/01-geometry.png</div><figcaption>One blade sector (DesignModeler).</figcaption></figure><figure class="fig"><img src="../images/bladed-disk/02-mesh-cyclic.png" alt="Sector mesh with cyclic symmetry faces." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/bladed-disk/02-mesh-cyclic.png</div><figcaption>Sector mesh with cyclic symmetry faces.</figcaption></figure></div>
+<div class="figrow"><figure class="fig"><img src="../images/bladed-disk/01-geometry.png" alt="One blade sector (DesignModeler)." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/bladed-disk/01-geometry.png</div><figcaption>One blade sector (DesignModeler).</figcaption></figure><figure class="fig"><img src="../images/bladed-disk/02-mesh-cyclic.png" alt="Cyclic symmetry regions on the blade sector." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/bladed-disk/02-mesh-cyclic.png</div><figcaption>Cyclic symmetry regions on the blade sector.</figcaption></figure></div>
 <h3>Design study</h3>
 <p>I added a lightening hole, resized the blade tip, and ran a 12-point parametric study of blade width with a DesignXplorer response surface to trade off weight, stress and deflection.</p>
-<figure class="fig"><img src="../images/bladed-disk/06-response-surface.png" alt="Response surface: mass versus blade width." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/bladed-disk/06-response-surface.png</div><figcaption>Response surface: mass versus blade width.</figcaption></figure>
+<figure class="fig"><img src="../images/bladed-disk/06-response-surface.png" alt="DesignXplorer candidate points from the blade-width study (mass, safety factor, stress, deflection)." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/bladed-disk/06-response-surface.png</div><figcaption>DesignXplorer candidate points from the blade-width study (mass, safety factor, stress, deflection).</figcaption></figure>
 
 <h2>Results</h2>
 <table>
@@ -51,7 +51,7 @@
 <li>Doubling the speed raised stress and deflection about fourfold (15,310 &times; 4 &asymp; 61,240 psi), confirming the \(\omega^2\) scaling.</li>
 <li>Natural frequencies rose about 16% at 9,000 rpm because of spin stiffening.</li>
 </ul>
-<figure class="fig"><img src="../images/bladed-disk/05-mode-shapes.png" alt="First four mode shapes from the pre-stressed modal analysis." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/bladed-disk/05-mode-shapes.png</div><figcaption>First four mode shapes from the pre-stressed modal analysis.</figcaption></figure>
+<figure class="fig"><img src="../images/bladed-disk/05-mode-shapes.png" alt="Mode shapes from the pre-stressed modal analysis." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/bladed-disk/05-mode-shapes.png</div><figcaption>Mode shapes from the pre-stressed modal analysis.</figcaption></figure>
 
 <h2>What I learned</h2>
 <p>The parametric study showed that the narrowest blade tested (3.0 in) also met every limit (safety factor 2.71, 0.0099 in deflection) and was about 4% lighter than the design we chose. Next time I would pick the lightest feasible point from the study and add a frequency margin check against the rotation speed.</p>
