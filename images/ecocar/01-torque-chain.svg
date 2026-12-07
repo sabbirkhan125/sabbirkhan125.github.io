@@ -45,9 +45,9 @@
 
   <rect x="440" y="290" width="300" height="80" rx="10" class="mon"/>
   <text x="590" y="324" class="t">“Torque not met” monitor</text>
-  <text x="590" y="348" class="s">|command − delivered| &gt; ε for &gt; 10 s → fault</text>
+  <text x="590" y="348" class="s">command &gt; motor limit for &gt; 10 s → flag</text>
   <path d="M870,170 L870,330 L745,330" class="dl"/>
   <text x="878" y="268" class="lab" style="fill:#a5791c">command</text>
   <path d="M300,330 L435,330" class="dl"/>
-  <text x="200" y="326" class="lab" style="fill:#a5791c">delivered torque</text>
+  <text x="170" y="326" class="lab" style="fill:#a5791c">motor torque limit</text>
 </svg>
