@@ -69,9 +69,11 @@
 
 <h2>Results</h2>
 <ul>
-<li>In desktop simulation, the drive command rose at its slew limit and held at the derated cap, and the reverse command respected its cap and fall rate.</li>
-<li>The command went to zero in Park, Neutral and with the hardware limit factor at zero, as required.</li>
-<li>Running the full sequence end to end in Test Manager was held up by tooling issues: signal mapping between the harness and the subsystem, model path problems and unlinked fields. Fixing these is the first item of future work.</li>
+<li>The full 10-step sequence ran in desktop simulation, stepping through Park, Neutral, Drive and repeated Reverse/Drive transitions.</li>
+<li>With a large torque request in Park and Neutral, the command stayed at zero, as required.</li>
+<li>In Drive, the command rose at its slew limit and tracked the request within the motor limit.</li>
+<li>The "torque not met" flag stayed off for the whole run, so there were no false alarms in normal operation.</li>
+<li>Remaining work: test cases longer than 10 s to show the flag setting, and cleaner Test Manager reporting (signal mapping, model paths, unlinked fields).</li>
 </ul>
 
 <h2>What I learned and next steps</h2>
