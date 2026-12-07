@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Highway Rehabilitation: CPM Schedule and Delivery Plan | Sabbir Hossain Khan</title>
+<meta name="description" content="Sabbir Hossain Khan: mechanical engineer working on simulation, structures and energy systems.">
+<link rel="stylesheet" href="../css/style.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">Sabbir Hossain Khan</a>
+  <nav><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a class="cvlink" style="display:none" href="../assets/Sabbir_Hossain_Khan_CV.pdf">CV</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main class="wrap">
+<div class="crumb"><a href="../index.html#projects">&larr; All projects</a></div>
+<div class="tag" style="color:var(--accent-2);font-weight:600;text-transform:uppercase;font-size:13px;letter-spacing:.04em;margin-top:14px">Infrastructure &amp; project delivery</div>
+<h1 class="ptitle">Highway Rehabilitation: CPM Schedule and Project Delivery Plan</h1>
+<div class="meta"><div><b>Program</b>Build Project (construction project management)</div><div><b>When</b>Fall 2025</div><div><b>Scope</b>2.0 km arterial, Chicago, IL</div><div><b>Tools</b>CPM scheduling, Python, Excel</div></div>
+<article>
+
+<h2>Overview</h2>
+<p>I planned the full lifecycle of a 2.0 km highway rehabilitation (mill and overlay with localized base and subgrade repair) delivered by Design&ndash;Bid&ndash;Build, the way IDOT procures most roadway work. The plan covers scope, work breakdown, right-of-way and temporary easements, permits, a critical path schedule, quality gates for materials, and a risk register.</p>
+<div class="keyres"><div><div class="v">107</div><div class="l">business days, kickoff to as-builts</div></div><div><div class="v">30</div><div class="l">activities with FS/SS/FF logic and lags</div></div><div><div class="v">10</div><div class="l">risks with owners, triggers and contingencies</div></div></div>
+
+<h2>Scope and work breakdown</h2>
+<p>The work was broken into six phases, from initiation to closeout. Design runs from survey and geotechnical investigation through a 30% concept to 90% plans, specifications and estimate (PS&amp;E). Permitting covers environmental clearances, traffic control (MOT) approval and utility permits. Construction follows the standard rehabilitation sequence: traffic control, milling, subgrade proof-roll and undercut, aggregate base, density testing, HMA binder and surface courses, then markings.</p>
+<figure class="fig"><img src="../images/highway/02-wbs.svg" alt="Work breakdown structure: six phases and their main work packages." onerror="this.parentElement.style.display='none'"><figcaption>Work breakdown structure: six phases and their main work packages.</figcaption></figure>
+
+<h2>Schedule logic</h2>
+<p>The schedule uses a business-day calendar and the critical path method. Most links are finish-to-start, with targeted start-to-start and finish-to-finish overlaps; for example, design RFIs start 5 days after survey and geotech begin, and the 90% PS&amp;E cannot finish before the RFIs are closed. For each activity with duration \(d\), the forward pass gives the earliest start and finish:</p>
+<div class="eq">\[ES_j = \max\Big(\underbrace{EF_i + \ell}_{\text{FS}},\ \underbrace{ES_i + \ell}_{\text{SS}},\ \underbrace{EF_i + \ell - d_j}_{\text{FF}}\Big), \qquad EF_j = ES_j + d_j\]</div>
+<p>A backward pass from the project finish gives the latest start and finish, and the difference is the total float:</p>
+<div class="eq">\[TF_j = LS_j - ES_j = LF_j - EF_j, \qquad \text{critical path: } TF_j = 0\]</div>
+<p><b>Hard gates</b> keep the plan realistic: traffic control setup cannot start until MOT is approved and easements are recorded, and binder paving cannot start until the contractor's job mix formula is approved and validated in the lab (gradation, tensile strength ratio and semi-circular bend tests).</p>
+<figure class="fig"><img src="../images/highway/01-cpm-gantt.png" alt="CPM schedule with the critical path highlighted. I re-ran the forward and backward passes from the activity logic; all 30 start dates match the planned schedule." onerror="this.parentElement.style.display='none'"><figcaption>CPM schedule with the critical path highlighted. I re-ran the forward and backward passes from the activity logic; all 30 start dates match the planned schedule.</figcaption></figure>
+
+<h2>Results</h2>
+<ul>
+<li>The project finishes in <b>107 business days</b> (3 November 2025 to 31 March 2026).</li>
+<li>The critical path runs through design (survey and geotech, 30% design, 90% PS&amp;E), MOT approval, bid and award, and then every construction step through closeout.</li>
+<li>Materials submittals and lab validation have <b>15 days of float</b>, so a failed mix test and resubmittal can be absorbed without delaying paving. The right-of-way and easement chain has 10 days, and environmental clearance only 5, making it the next activity to watch.</li>
+</ul>
+
+<h2>Permits, easements and risk</h2>
+<p>A permitting and right-of-way log tracks each approval's lead time, planned submission date and the activity it gates. The risk register lists 10 risks with probability, severity, mitigation, owner, trigger and contingency. The highest-severity items are easement delays, late MOT approval, failed tensile strength ratio or bend tests on the asphalt mix, cold or wet paving weather, and work-zone safety.</p>
+<table>
+<tr><th>Risk</th><th>Mitigation</th></tr>
+<tr><td>Easement (TCE) negotiation delays</td><td>Start right-of-way screening on day 1; dedicated ROW agent; weekly escalation</td></tr>
+<tr><td>MOT approval delayed</td><td>Pre-application meeting and early, complete submittal</td></tr>
+<tr><td>Asphalt mix fails TSR/SCB</td><td>Lab validation as a hard gate, with float to resubmit</td></tr>
+<tr><td>Cold or wet paving conditions</td><td>Schedule paving in season and hold float</td></tr>
+</table>
+
+<h2>What I would improve</h2>
+<ul>
+<li><b>Paving season:</b> the schedule places HMA paving in February and March. In Illinois, asphalt paving is limited by temperature, so a real schedule would hold binder and surface paving until spring or move the start date.</li>
+<li><b>Calendar:</b> add holidays and seasonal restrictions to the business-day calendar.</li>
+<li><b>Resources and cost:</b> load crews and equipment onto the schedule and add a cost baseline for earned-value tracking.</li>
+</ul>
+
+<h2>Related research proposal</h2>
+<p>Alongside this plan, I wrote a research proposal on <b>pavement material optimization</b>: using reclaimed asphalt pavement, fly ash or slag, nano-silica and fibers to make pavements cheaper and more durable while meeting IDOT and AASHTO specifications. The proposed method combines a design of experiments and ANOVA on performance data (TSR, Hamburg rutting, SCB cracking, compressive strength and chloride permeability), layered pavement models in ANSYS under a standard 40 kN wheel load with freeze&ndash;thaw effects, and multi-objective optimization to find the best mix. This is a proposal; the study itself has not been carried out.</p>
+</article>
+<p style="margin-top:40px"><a href="../index.html#projects">&larr; Back to all projects</a></p>
+</main>
+<script>fetch(document.querySelector('a.cvlink').href,{method:'HEAD'}).then(r=>{if(r.ok)document.querySelectorAll('a.cvlink').forEach(a=>a.style.display='')}).catch(()=>{});</script>
+<footer><div class="wrap">
+  <span>&copy; 2026 Sabbir Hossain Khan</span>
+  <span><a href="mailto:skhan143@hawk.illinoistech.edu">Email</a> &middot; <a href="https://www.linkedin.com/in/sabbir-hossain-k-6876b027a">LinkedIn</a> &middot; <a href="https://github.com/sabbirkhan125">GitHub</a></span>
+</div></footer>
+</body></html>
