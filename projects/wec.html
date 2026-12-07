@@ -23,6 +23,7 @@
 
 <h2>Overview</h2>
 <p>TALOS is a sealed wave energy converter: an outer hull with a heavy internal mass connected by power take-off (PTO) units. Because every PTO sits inside the hull, the device can harvest energy from all six directions of motion and is protected from the sea. The aim of this project was to understand which wave conditions and PTO settings make TALOS capture the most energy.</p>
+<p>TALOS was developed at Lancaster University as a 1/100-scale multi-axis point absorber with an inertial-mass hydraulic PTO [1]. Related work has used machine learning to predict the power from each of its six PTOs [2], and has shown that model predictive control including the hydraulic PTO dynamics can raise power output by 23% compared with a hydrodynamics-only controller [3]. My study looks at the step before control: how PTO stiffness, damping and placement shape the passive response.</p>
 <figure class="fig"><img src="../images/wec/00-talos-schematic.svg" alt="How TALOS works: PTOs between the sealed hull and the internal mass (my own schematic)." onerror="this.parentElement.style.display='none'"><figcaption>How TALOS works: PTOs between the sealed hull and the internal mass (my own schematic).</figcaption></figure>
 <figure class="fig"><img src="../images/wec/01-talos-model.png" alt="TALOS hull and internal mass model in HydroChrono." onerror="this.parentElement.style.display='none'"><figcaption>TALOS hull and internal mass model in HydroChrono.</figcaption></figure>
 
@@ -60,6 +61,13 @@
 <li>Mesh and time-step convergence checks and comparison with published TALOS results.</li>
 </ul>
 
+<h2>References</h2>
+<ol class="refs">
+<li>G. A. Aggidis and C. J. Taylor, "Overview of wave energy converter devices and the development of a new multi-axis laboratory prototype," <i>IFAC-PapersOnLine</i> (IFAC World Congress), 2017.</li>
+<li>Y. Wu, W. Sheng, C. J. Taylor, G. Aggidis and X. Ma, "TALOS wave energy converter power output prediction analysis based on a machine learning approach," <i>International Journal of Offshore and Polar Engineering</i>, 34(3), 306&ndash;313, 2024.</li>
+<li>C. Hall, W. Sheng, Y. Wu and G. Aggidis, "The impact of model predictive control structures and constraints on a wave energy converter with hydraulic power take off system," <i>Renewable Energy</i>, 224, 120172, 2024.</li>
+<li>Simulation framework: TEAMER RFTS11 TALOS training materials (HydroChrono and Capytaine).</li>
+</ol>
 </article>
 <p style="margin-top:40px"><a href="../index.html#projects">&larr; Back to all projects</a></p>
 </main>

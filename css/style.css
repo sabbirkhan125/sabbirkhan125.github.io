@@ -90,3 +90,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   header.nav nav a{margin-left:14px}
   .list .row{flex-direction:column;gap:2px}
 }
+
+ol.refs{font-size:14px;color:var(--muted,#5b6675);padding-left:22px}
+ol.refs li{margin:6px 0}
