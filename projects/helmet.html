@@ -27,7 +27,7 @@
 <div class="keyres"><div><div class="v">2.6&ndash;12%</div><div class="l">ANSYS vs measured frequencies (4 modes)</div></div><div><div class="v">&minus;9 to &minus;11%</div><div class="l">peak head acceleration, EPS 50/60 vs EPS 35</div></div><div><div class="v">24,661</div><div class="l">elements in the final model</div></div></div>
 
 <h2>CAD model</h2>
-<p>I modelled the helmet from scratch in SolidWorks 2021 as an assembly: a <b>4 mm ABS shell</b> with a peak, an <b>8 mm EPS liner</b>, and a headform with a neck. Over several iterations the team moved from a detailed anatomical head to a simplified headform. The detailed face added over a thousand small surfaces that made meshing slow and unstable without changing how the shell and liner carry the impact, so the simplified geometry was used for the final analysis.</p>
+<p>I modelled the helmet and headform from scratch in SolidWorks 2021 as an assembly: a <b>4 mm ABS shell</b> with a peak, an <b>8 mm EPS liner</b>, and a headform with a neck. Over several iterations the team moved from a detailed anatomical head to a simplified headform. The detailed face added over a thousand small surfaces that made meshing slow and unstable without changing how the shell and liner carry the impact, so the simplified geometry was used for the final analysis.</p>
 <figure class="fig"><img src="../images/helmet/06-anatomical-iteration.png" alt="Earlier design iteration: helmet shell on a detailed anatomical head (1,066 surfaces), later replaced by a simplified headform to keep the FEA tractable." onerror="this.parentElement.style.display='none'"><figcaption>Earlier design iteration: helmet shell on a detailed anatomical head (1,066 surfaces), later replaced by a simplified headform to keep the FEA tractable.</figcaption></figure>
 <div class="figrow"><figure class="fig"><img src="../images/helmet/01-cad.png" alt="Helmet shell and liner (SolidWorks)." onerror="this.parentElement.style.display='none'"><figcaption>Helmet shell and liner (SolidWorks).</figcaption></figure><figure class="fig"><img src="../images/helmet/02-mesh.png" alt="Finite element mesh." onerror="this.parentElement.style.display='none'"><figcaption>Finite element mesh.</figcaption></figure></div>
 
@@ -39,6 +39,7 @@
 <tr><td>Head</td><td>Bone (as in the thesis)</td><td>E = 19.7 GPa, &rho; = 1550 kg/m&sup3;</td></tr>
 </table>
 <p>The neck was fixed and the model meshed with a 10 mm element size (24,661 elements, 49,202 nodes). Two analyses were run for each density.</p>
+<div class="figrow"><figure class="fig"><img src="../images/helmet/10-mesh-assembly.png" alt="Meshed assembly: helmet, liner and headform." onerror="this.parentElement.style.display='none'"><figcaption>Meshed assembly: helmet, liner and headform.</figcaption></figure><figure class="fig"><img src="../images/helmet/09-boundary.png" alt="Boundary condition: fixed support at the base of the neck." onerror="this.parentElement.style.display='none'"><figcaption>Boundary condition: fixed support at the base of the neck.</figcaption></figure></div>
 <p><b>Modal analysis</b>: natural frequencies and mode shapes from the undamped eigenproblem:</p>
 <div class="eq">\[\left(\mathbf{K} - \omega_n^{2}\mathbf{M}\right)\boldsymbol\phi = \mathbf{0}\]</div>
 <p><b>Transient structural analysis</b>: the ball impact was represented as a force on the shell, sized from the impulse&ndash;momentum relation and applied as a 2 kN triangular pulse:</p>
@@ -64,6 +65,9 @@
 <tr><td>60 kg/m&sup3;</td><td>215.5, 318.0</td><td>35.3 (&minus;11.4%)</td><td>0.55</td></tr>
 </table>
 <div class="figrow"><figure class="fig"><img src="../images/helmet/03-mode1.png" alt="First bending mode shape." onerror="this.parentElement.style.display='none'"><figcaption>First bending mode shape.</figcaption></figure><figure class="fig"><img src="../images/helmet/04-impact-deformation.png" alt="Total deformation after the impact." onerror="this.parentElement.style.display='none'"><figcaption>Total deformation after the impact.</figcaption></figure></div>
+<h3>Headform response after the impact</h3>
+<p>The contour plots on the headform show where the impact is felt: both acceleration and deformation are highest at the crown of the head, directly under the impact zone, and fall off towards the neck.</p>
+<div class="figrow"><figure class="fig"><img src="../images/helmet/11-head-acceleration.png" alt="Total acceleration on the headform." onerror="this.parentElement.style.display='none'"><figcaption>Total acceleration on the headform.</figcaption></figure><figure class="fig"><img src="../images/helmet/12-head-deformation.png" alt="Total deformation on the headform." onerror="this.parentElement.style.display='none'"><figcaption>Total deformation on the headform.</figcaption></figure></div>
 <ul>
 <li>Adding the liner raised the first natural frequency from about 17 Hz (shell only) to about 216 Hz, because the foam couples the shell to the head. Liner density barely changed the first two modes.</li>
 <li>Denser liners reduced peak head acceleration: by 9.1% for EPS 50 and 11.4% for EPS 60, compared with EPS 35. EPS 50 gave the lowest directional acceleration.</li>
@@ -78,7 +82,7 @@
 <li><b>Input checking:</b> the EPS 55 error showed the value of checking material inputs against the trend of the other densities before running a study.</li>
 <li><b>Next steps:</b> validate the full helmet with liner against drop tests to the BS 7928 cricket helmet standard.</li>
 </ul>
-<p class="note">The helmet shell, peak and liner were modelled from scratch; the headform geometry is based on an open-source IS 7692 headform model.</p>
+<p class="note">The helmet shell, peak, liner and headform were modelled from scratch in SolidWorks, with the headform sized to the IS 7692 standard headform.</p>
 </article>
 <p style="margin-top:40px"><a href="../index.html#projects">&larr; Back to all projects</a></p>
 </main>
