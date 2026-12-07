@@ -18,45 +18,68 @@
 <div class="crumb"><a href="../index.html#projects">&larr; All projects</a></div>
 <div class="tag" style="color:var(--accent-2);font-weight:600;text-transform:uppercase;font-size:13px;letter-spacing:.04em;margin-top:14px">Controls</div>
 <h1 class="ptitle">Verification of Target Torque Control Logic for an Electric Vehicle</h1>
-<div class="meta"><div><b>Program</b>EcoCAR EV Challenge, Illinois Tech team</div><div><b>Course</b>MMAE 597 Special Topics</div><div><b>When</b>Fall 2025</div><div><b>Tools</b>MATLAB, Simulink, Simulink Test, Requirements Toolbox</div></div>
+<div class="meta"><div><b>Program</b>EcoCAR EV Challenge, Illinois Tech team</div><div><b>Course</b>MMAE 597 Special Topics</div><div><b>When</b>Fall 2025</div><div><b>Tools</b>MATLAB, Simulink, Stateflow, Simulink Test, Requirements Toolbox</div></div>
 <article>
 
 <h2>Overview</h2>
-<p>In an electric vehicle, the propulsion controller turns the driver's pedal request into a motor torque command. That command must always be safe: zero in Park and Neutral, in the right direction in Drive and Reverse, within motor limits, and smoothly ramped. On the Illinois Tech propulsion controls team for the EcoCAR EV Challenge, I took the target torque subsystem and built the requirements and automated tests that prove it behaves this way.</p>
-<p class="note">This page describes my method in general terms. Team models, vehicle data and sponsor information are not shown.</p>
+<p>In an electric vehicle, the propulsion control module turns the driver's pedal request into a torque command for the drive motor, which it sends over the CAN bus. Every module downstream assumes that command is safe: zero in Park and Neutral, in the right direction in Drive and Reverse, within what the motor and inverter can deliver, and smoothly ramped. If the command is wrong, the car can lurch, roll the wrong way or overload the motor.</p>
+<p>On the Illinois Tech propulsion controls team for the EcoCAR EV Challenge, I owned the <b>target torque</b> subsystem. My job was to turn its behaviour into written, testable requirements, link each one to the model, and build automated tests that prove the logic does what the requirements say.</p>
+<p class="note">This page describes my method in general terms. Team models, signal names, calibration values and sponsor information are not shown.</p>
+<div class="keyres"><div><div class="v">14</div><div class="l">traceable requirements</div></div><div><div class="v">10-step</div><div class="l">automated test sequence</div></div><div><div class="v">6</div><div class="l">test cases in the verification matrix</div></div></div>
 
 <h2>How the torque command is formed</h2>
 <figure class="fig"><img src="../images/ecocar/01-torque-chain.svg" alt="Simplified target torque chain (my own diagram)." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/ecocar/01-torque-chain.svg</div><figcaption>Simplified target torque chain (my own diagram).</figcaption></figure>
-<p>Conceptually, the requested torque passes through a gear gate, a derate factor, a rate limiter and a saturation stage:</p>
-<div class="eq">\[\tau_{cmd}(t) = \operatorname{sat}_{[\tau_{min},\,\tau_{max}]}\Big( \operatorname{RL}_{\dot\tau_{max}}\big[\, g(\text{gear})\cdot D \cdot \tau_{req}(t) \,\big] \Big)\]</div>
-<p>where \(g\) is 0 in Park/Neutral, +1 in Drive and &minus;1 in Reverse, \(D\in[0,1]\) is the derate factor, and RL limits the rate of change. A monitor flags a fault when the delivered torque does not follow the command:</p>
-<div class="eq">\[\text{fault} = 1 \quad \text{if} \quad |\tau_{cmd} - \tau_{delivered}| > \epsilon \ \ \text{continuously for}\ t > 10\ \text{s}\]</div>
+<p><b>1. Gear gate.</b> A Stateflow chart maps the transmission range to a torque multiplier:</p>
+<div class="eq">\[g = \begin{cases} 0 & \text{Park, Neutral} \\ +1 & \text{Drive} \\ -1 & \text{Reverse} \end{cases}\]</div>
+<p><b>2. Drive and reverse branches.</b> Each direction has its own path. In Drive, the request is rate-limited and capped by the derated motor limit. In Reverse, the request is scaled down by a reverse gain \(k_R &lt; 1\), rate-limited more gently and capped at a smaller reverse limit:</p>
+<div class="eq">\[\tau_{D} = \min\!\Big(\operatorname{RL}_{D}\big[\tau_{req}\big],\ D\,\tau_{max}\Big), \qquad \tau_{R} = \max\!\Big(\operatorname{RL}_{R}\big[-k_R\,\tau_{req}\big],\ -D\,\tau_{rev}\Big)\]</div>
+<p>where \(D \in [0,1]\) is the derate factor and RL is a rate limiter that bounds how fast torque may rise or fall:</p>
+<div class="eq">\[\left|\frac{d\tau}{dt}\right| \le \dot\tau_{max}\]</div>
+<p><b>3. Output selection.</b> The final command picks the branch that matches the gear, or zero:</p>
+<div class="eq">\[\tau_{cmd} = \begin{cases} \tau_D & g = +1 \\ \tau_R & g = -1 \\ 0 & g = 0 \end{cases}\]</div>
+<p>One requirement fixes the <b>order of operations</b>: gear gating, then derating, then rate limiting, then saturation. Swapping the order changes the output; for example, saturating before the rate limiter lets the command jump.</p>
+<figure class="fig"><img src="../images/ecocar/02-intended-behaviour.svg" alt="What the chain is supposed to do: ramp up at a limited rate, hold at the derated cap, follow the cap down when derating starts, and ramp to zero in Neutral. Illustration only, not test data." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/ecocar/02-intended-behaviour.svg</div><figcaption>What the chain is supposed to do: ramp up at a limited rate, hold at the derated cap, follow the cap down when derating starts, and ramp to zero in Neutral. Illustration only, not test data.</figcaption></figure>
+
+<h2>The "torque not met" monitor</h2>
+<p>A command is only useful if the motor actually delivers it. A monitor compares the two and raises a diagnostic flag if they disagree for too long. It computes the error at each sample, accumulates the time the error stays above a threshold, and sets the flag after 10 seconds:</p>
+<div class="eq">\[E(t) = \big|\tau_{cmd}(t) - \tau_{delivered}(t)\big|, \qquad t_{acc} \leftarrow \begin{cases} t_{acc} + \Delta t & E > E_{th} \\ 0 & E \le E_{reset} \end{cases}, \qquad \text{flag} = \big[\,t_{acc} \ge 10\ \text{s}\,\big]\]</div>
+<p>The requirements also cover what the monitor must <i>not</i> do: no false alarms in normal driving, a clean reset once the error clears, safe handling of invalid inputs (NaN or Inf), and a fixed, deterministic sample time.</p>
 
 <h2>Requirements</h2>
-<p>I wrote 14 traceable requirements and a MATLAB script that builds the requirement set in Requirements Toolbox and links each requirement to the model block that implements it.</p>
+<p>I wrote 14 requirements, each with a type, its location in the model and how to verify it. A MATLAB script builds the set in Requirements Toolbox and links every requirement to the block that implements it, so a reviewer can click from a requirement to the logic and back.</p>
 <table>
-<tr><th>Group</th><th>What the requirements cover</th></tr>
-<tr><td>Torque chain (8)</td><td>Gear-based torque direction, derating, slew-rate limiting, torque caps, motor capability limits</td></tr>
-<tr><td>Monitor (6)</td><td>"Torque not met" detection, 10 s persistence, no false alarms in normal operation, reset behaviour</td></tr>
+<tr><th>Group</th><th>What the requirements cover</th><th>Verified by</th></tr>
+<tr><td>Torque chain (8)</td><td>Zero torque in Park/Neutral; output units and interface; positive and reverse torque caps; drive and reverse slew limits; derate to zero; order of operations</td><td>Step inputs in each gear; slope and saturation checks</td></tr>
+<tr><td>Monitor (6)</td><td>Error definition; time accumulation; 10 s flag; reset behaviour; invalid-input handling; deterministic timing</td><td>Forced persistent error; fault injection; timing review</td></tr>
 </table>
 
 <h2>Automated testing</h2>
-<p>I built a Simulink Test harness with a 10-step test sequence that drives the subsystem through every gear state and checks the output with <code>verify()</code> assertions at each step:</p>
-<ol>
-<li>Park with a large torque request: command must be zero.</li>
-<li>Neutral: command must stay zero.</li>
-<li>Drive: command follows the request.</li>
-<li>Over-torque request: command must clip at the limit.</li>
-<li>Motor capability limit: command must not exceed it.</li>
-<li>Reverse at low speed: command must be negative and limited.</li>
-<li>Reverse to Drive and back: direction changes safely.</li>
-</ol>
-<p>The sequence is backed by a 6-case test matrix (requirement, steps, expected result, pass/fail).</p>
+<p>The tests treat the subsystem as a black box: no change to the team model is needed. A Simulink Test harness drives the inputs through a 10-step sequence in the Test Sequence editor and checks the output at every step with <code>verify()</code> assertions. The steps sweep the transmission range (Park, Neutral, Reverse, Drive), the torque request, the hardware limit factor and the vehicle speed, including low-speed Drive/Reverse transitions.</p>
+<figure class="fig"><img src="../images/ecocar/03-test-sequence.svg" alt="The five phases of the 10-step test sequence and what each one checks." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/ecocar/03-test-sequence.svg</div><figcaption>The five phases of the 10-step test sequence and what each one checks.</figcaption></figure>
+<p>The sequence is backed by a test case matrix that ties each check to a requirement:</p>
+<table>
+<tr><th>Case</th><th>What it checks</th></tr>
+<tr><td>TT.01</td><td>Command is forced to zero in Park and Neutral, and never exceeds the clipped torque in any gear</td></tr>
+<tr><td>TT.02</td><td>Command saturates at the motor capability limit when the request is larger</td></tr>
+<tr><td>TT.03</td><td>Derate factor scales the command, and a zero derate drives it to zero</td></tr>
+<tr><td>TT.04</td><td>Monitor flag stays off in normal operation</td></tr>
+<tr><td>TT.05</td><td>Monitor flag sets after 10 s of unmet torque</td></tr>
+<tr><td>TT.06</td><td>Reverse command is negative and held at the reverse limit</td></tr>
+</table>
 
-<h2>Results and next steps</h2>
+<h2>Results</h2>
 <ul>
-<li>The torque command never exceeded the clipping and motor torque limits in the tested states.</li>
-<li>Next steps: complete the remaining test cases, then move the same tests to software-in-the-loop and hardware-in-the-loop on the team's real-time target.</li>
+<li>In desktop simulation, the drive command rose at its slew limit and held at the derated cap, and the reverse command respected its cap and fall rate.</li>
+<li>The command went to zero in Park, Neutral and with the hardware limit factor at zero, as required.</li>
+<li>Running the full sequence end to end in Test Manager was held up by tooling issues: signal mapping between the harness and the subsystem, model path problems and unlinked fields. Fixing these is the first item of future work.</li>
+</ul>
+
+<h2>What I learned and next steps</h2>
+<p>Writing requirements precisely enough to test them exposed details that were only implicit in the model, such as the order of operations and how the monitor should reset. Next steps:</p>
+<ul>
+<li>Fix the harness signal mapping and run the full sequence to a pass/fail report.</li>
+<li>Add dynamic scenarios: pedal tip-in and tip-out, gear changes while moving, derate during acceleration.</li>
+<li>Move the same tests to software-in-the-loop and hardware-in-the-loop on the team's real-time target.</li>
 </ul>
 
 </article>
