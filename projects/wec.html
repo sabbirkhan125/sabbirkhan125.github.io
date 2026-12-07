@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance Optimization of a Multi-Axis Wave Energy Converter (TALOS-WEC) | Sabbir Hossain Khan</title>
+<meta name="description" content="Sabbir Hossain Khan: mechanical engineer working on simulation, structures and energy systems.">
+<link rel="stylesheet" href="../css/style.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">Sabbir Hossain Khan</a>
+  <nav><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../assets/Sabbir_Hossain_Khan_CV.pdf">CV</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main class="wrap">
+<div class="crumb"><a href="../index.html#projects">&larr; All projects</a></div>
+<div class="tag" style="color:var(--accent-2);font-weight:600;text-transform:uppercase;font-size:13px;letter-spacing:.04em;margin-top:14px">Marine energy</div>
+<h1 class="ptitle">Performance Optimization of a Multi-Axis Wave Energy Converter (TALOS-WEC)</h1>
+<div class="meta"><div><b>Course</b>MMAE 597 Special Topics, Illinois Tech</div><div><b>When</b>Spring 2025</div><div><b>Supervisor</b>Prof. Carrie Hall</div><div><b>Tools</b>HydroChrono, WEC-Sim, Capytaine, Python, MATLAB</div></div>
+<article>
+
+<h2>Overview</h2>
+<p>TALOS is a sealed wave energy converter: an outer hull with a heavy internal mass connected by power take-off (PTO) units. Because every PTO sits inside the hull, the device can harvest energy from all six directions of motion and is protected from the sea. The aim of this project was to understand which wave conditions and PTO settings make TALOS capture the most energy.</p>
+<figure class="fig"><img src="../images/wec/01-talos-model.png" alt="TALOS hull and internal mass model in HydroChrono." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/wec/01-talos-model.png</div><figcaption>TALOS hull and internal mass model in HydroChrono.</figcaption></figure>
+
+<h2>Approach</h2>
+<p>The device was modelled as a two-body system (hull and internal mass) in HydroChrono, using hydrodynamic coefficients (added mass, radiation damping and wave excitation) computed with the boundary element code Capytaine. Motion in time follows the Cummins equation for each body:</p>
+<div class="eq">\[(\mathbf{M} + \mathbf{A}_\infty)\,\ddot{\mathbf{x}}(t) + \int_0^t \mathbf{K}(t-\tau)\,\dot{\mathbf{x}}(\tau)\,d\tau + \mathbf{C}\,\mathbf{x}(t) = \mathbf{F}_{exc}(t) + \mathbf{F}_{PTO}(t)\]</div>
+<p>Each PTO acts as a linear spring–damper on the relative motion between hull and internal mass:</p>
+<div class="eq">\[F_{PTO} = -k_{PTO}\,\Delta x - c_{PTO}\,\Delta \dot{x}, \qquad P_{PTO} = c_{PTO}\,\Delta\dot{x}^{2}\]</div>
+<p>Performance is measured by the capture width ratio (CWR): the mean absorbed power divided by the wave power arriving across the device width \(W\). For regular waves of height \(H\) and period \(T\):</p>
+<div class="eq">\[J = \frac{\rho g^{2} H^{2} T}{32\pi}, \qquad \mathrm{CWR} = \frac{\bar{P}_{PTO}}{J\,W}\]</div>
+<h3>Studies</h3>
+<ul>
+<li><b>Wave period sweep:</b> batch runs over regular waves from 4 to 14 s.</li>
+<li><b>PTO stiffness and damping sweep:</b> how PTO tuning shifts the device response.</li>
+<li><b>PTO mounting layouts:</b> baseline, intermediate and vertically stacked attachment points.</li>
+<li><b>Orthogonal PTOs:</b> a three-body variant with surge, sway and heave PTOs, retuned to a 7 s wave.</li>
+</ul>
+<figure class="fig"><img src="../images/wec/02-pto-layouts.png" alt="The three PTO mounting layouts compared." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/wec/02-pto-layouts.png</div><figcaption>The three PTO mounting layouts compared.</figcaption></figure>
+
+<h2>Results</h2>
+<ul>
+<li>Capture width ratio peaks for short-to-mid period waves and falls sharply for long-period waves, where the device mostly follows the wave surface.</li>
+<li>Stiffer PTOs sharply reduce energy capture; softer PTOs tuned near the device's natural period perform best.</li>
+<li>The intermediate mounting layout captured the most energy, well ahead of the baseline and the vertically stacked layout.</li>
+<li>Near resonance, the relative motion and phase lag between hull and internal mass grow, and that relative motion is what drives PTO power.</li>
+</ul>
+<figure class="fig"><img src="../images/wec/03-cwr-vs-period.png" alt="Capture width ratio versus wave period." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/wec/03-cwr-vs-period.png</div><figcaption>Capture width ratio versus wave period.</figcaption></figure>
+
+<h2>What I learned and next steps</h2>
+<p>The biggest lesson was how strongly the result depends on tuning: the same hull can be a poor or a good absorber depending on PTO stiffness and placement. Next steps I am working on:</p>
+<ul>
+<li>A two-dimensional stiffness–damping sweep, shown as a CWR contour map.</li>
+<li>Irregular (JONSWAP) seas and a site wave climate, to estimate annual energy production.</li>
+<li>Waves from several directions, to quantify the multi-axis advantage over a heave-only device.</li>
+<li>Mesh and time-step convergence checks and comparison with published TALOS results.</li>
+</ul>
+
+</article>
+<p style="margin-top:40px"><a href="../index.html#projects">&larr; Back to all projects</a></p>
+</main>
+<footer><div class="wrap">
+  <span>&copy; 2026 Sabbir Hossain Khan</span>
+  <span><a href="mailto:skhan143@hawk.illinoistech.edu">Email</a> &middot; <a href="https://www.linkedin.com/in/sabbir-hossain-khan-6876b027a">LinkedIn</a> &middot; <a href="https://github.com/sabbirkhan125">GitHub</a></span>
+</div></footer>
+</body></html>

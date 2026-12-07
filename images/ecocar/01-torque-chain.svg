@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f4e79"/>
+    </marker>
+    <style>
+      .box{fill:#f5f7fa;stroke:#1f4e79;stroke-width:2;rx:10}
+      .mon{fill:#fff8e6;stroke:#c9962b;stroke-width:2}
+      .t{font-size:17px;fill:#1c2430;font-weight:600;text-anchor:middle}
+      .s{font-size:13.5px;fill:#5b6675;text-anchor:middle}
+      .ln{stroke:#1f4e79;stroke-width:2;fill:none;marker-end:url(#a)}
+      .dl{stroke:#c9962b;stroke-width:2;fill:none;stroke-dasharray:6 5;marker-end:url(#a)}
+      .lab{font-size:14px;fill:#1f4e79;font-style:italic}
+    </style>
+  </defs>
+  <rect width="1000" height="400" fill="#ffffff"/>
+  <text x="500" y="34" class="t" style="font-size:20px">Target torque chain (simplified)</text>
+
+  <text x="40" y="138" class="lab">pedal</text>
+  <text x="40" y="156" class="lab">request</text>
+  <line x1="40" y1="170" x2="95" y2="170" class="ln"/>
+
+  <rect x="100" y="125" width="150" height="90" rx="10" class="box"/>
+  <text x="175" y="163" class="t">Gear gate</text>
+  <text x="175" y="186" class="s">P/N → 0, D → +1, R → −1</text>
+  <line x1="250" y1="170" x2="295" y2="170" class="ln"/>
+
+  <rect x="300" y="125" width="140" height="90" rx="10" class="box"/>
+  <text x="370" y="163" class="t">Derate</text>
+  <text x="370" y="186" class="s">× D, 0 ≤ D ≤ 1</text>
+  <line x1="440" y1="170" x2="485" y2="170" class="ln"/>
+
+  <rect x="490" y="125" width="150" height="90" rx="10" class="box"/>
+  <text x="565" y="163" class="t">Rate limiter</text>
+  <text x="565" y="186" class="s">limits dτ/dt</text>
+  <line x1="640" y1="170" x2="685" y2="170" class="ln"/>
+
+  <rect x="690" y="125" width="150" height="90" rx="10" class="box"/>
+  <text x="765" y="163" class="t">Saturation</text>
+  <text x="765" y="186" class="s">τmin ≤ τ ≤ τmax</text>
+  <line x1="840" y1="170" x2="900" y2="170" class="ln"/>
+  <text x="905" y="160" class="lab">torque</text>
+  <text x="905" y="178" class="lab">command</text>
+  <text x="905" y="196" class="lab">→ motor (CAN)</text>
+
+  <rect x="440" y="290" width="300" height="80" rx="10" class="mon"/>
+  <text x="590" y="324" class="t">“Torque not met” monitor</text>
+  <text x="590" y="348" class="s">|command − delivered| &gt; ε for &gt; 10 s → fault</text>
+  <path d="M870,170 L870,330 L745,330" class="dl"/>
+  <text x="878" y="268" class="lab" style="fill:#a5791c">command</text>
+  <path d="M300,330 L435,330" class="dl"/>
+  <text x="200" y="326" class="lab" style="fill:#a5791c">delivered torque</text>
+</svg>

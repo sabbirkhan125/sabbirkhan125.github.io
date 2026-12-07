@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verification of Target Torque Control Logic for an Electric Vehicle | Sabbir Hossain Khan</title>
+<meta name="description" content="Sabbir Hossain Khan: mechanical engineer working on simulation, structures and energy systems.">
+<link rel="stylesheet" href="../css/style.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">Sabbir Hossain Khan</a>
+  <nav><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../assets/Sabbir_Hossain_Khan_CV.pdf">CV</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main class="wrap">
+<div class="crumb"><a href="../index.html#projects">&larr; All projects</a></div>
+<div class="tag" style="color:var(--accent-2);font-weight:600;text-transform:uppercase;font-size:13px;letter-spacing:.04em;margin-top:14px">Controls</div>
+<h1 class="ptitle">Verification of Target Torque Control Logic for an Electric Vehicle</h1>
+<div class="meta"><div><b>Program</b>EcoCAR EV Challenge, Illinois Tech team</div><div><b>Course</b>MMAE 597 Special Topics</div><div><b>When</b>Fall 2025</div><div><b>Tools</b>MATLAB, Simulink, Simulink Test, Requirements Toolbox</div></div>
+<article>
+
+<h2>Overview</h2>
+<p>In an electric vehicle, the propulsion controller turns the driver's pedal request into a motor torque command. That command must always be safe: zero in Park and Neutral, in the right direction in Drive and Reverse, within motor limits, and smoothly ramped. On the Illinois Tech propulsion controls team for the EcoCAR EV Challenge, I took the target torque subsystem and built the requirements and automated tests that prove it behaves this way.</p>
+<p class="note">This page describes my method in general terms. Team models, vehicle data and sponsor information are not shown.</p>
+
+<h2>How the torque command is formed</h2>
+<figure class="fig"><img src="../images/ecocar/01-torque-chain.svg" alt="Simplified target torque chain (my own diagram)." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/ecocar/01-torque-chain.svg</div><figcaption>Simplified target torque chain (my own diagram).</figcaption></figure>
+<p>Conceptually, the requested torque passes through a gear gate, a derate factor, a rate limiter and a saturation stage:</p>
+<div class="eq">\[\tau_{cmd}(t) = \operatorname{sat}_{[\tau_{min},\,\tau_{max}]}\Big( \operatorname{RL}_{\dot\tau_{max}}\big[\, g(\text{gear})\cdot D \cdot \tau_{req}(t) \,\big] \Big)\]</div>
+<p>where \(g\) is 0 in Park/Neutral, +1 in Drive and &minus;1 in Reverse, \(D\in[0,1]\) is the derate factor, and RL limits the rate of change. A monitor flags a fault when the delivered torque does not follow the command:</p>
+<div class="eq">\[\text{fault} = 1 \quad \text{if} \quad |\tau_{cmd} - \tau_{delivered}| > \epsilon \ \ \text{continuously for}\ t > 10\ \text{s}\]</div>
+
+<h2>Requirements</h2>
+<p>I wrote 14 traceable requirements and a MATLAB script that builds the requirement set in Requirements Toolbox and links each requirement to the model block that implements it.</p>
+<table>
+<tr><th>Group</th><th>What the requirements cover</th></tr>
+<tr><td>Torque chain (8)</td><td>Gear-based torque direction, derating, slew-rate limiting, torque caps, motor capability limits</td></tr>
+<tr><td>Monitor (6)</td><td>"Torque not met" detection, 10 s persistence, no false alarms in normal operation, reset behaviour</td></tr>
+</table>
+
+<h2>Automated testing</h2>
+<p>I built a Simulink Test harness with a 10-step test sequence that drives the subsystem through every gear state and checks the output with <code>verify()</code> assertions at each step:</p>
+<ol>
+<li>Park with a large torque request: command must be zero.</li>
+<li>Neutral: command must stay zero.</li>
+<li>Drive: command follows the request.</li>
+<li>Over-torque request: command must clip at the limit.</li>
+<li>Motor capability limit: command must not exceed it.</li>
+<li>Reverse at low speed: command must be negative and limited.</li>
+<li>Reverse to Drive and back: direction changes safely.</li>
+</ol>
+<p>The sequence is backed by a 6-case test matrix (requirement, steps, expected result, pass/fail).</p>
+
+<h2>Results and next steps</h2>
+<ul>
+<li>The torque command never exceeded the clipping and motor torque limits in the tested states.</li>
+<li>Next steps: complete the remaining test cases, then move the same tests to software-in-the-loop and hardware-in-the-loop on the team's real-time target.</li>
+</ul>
+
+</article>
+<p style="margin-top:40px"><a href="../index.html#projects">&larr; Back to all projects</a></p>
+</main>
+<footer><div class="wrap">
+  <span>&copy; 2026 Sabbir Hossain Khan</span>
+  <span><a href="mailto:skhan143@hawk.illinoistech.edu">Email</a> &middot; <a href="https://www.linkedin.com/in/sabbir-hossain-khan-6876b027a">LinkedIn</a> &middot; <a href="https://github.com/sabbirkhan125">GitHub</a></span>
+</div></footer>
+</body></html>

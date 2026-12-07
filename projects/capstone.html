@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impact of Condenser Cooling Water Temperature on Nuclear Power Plant Performance | Sabbir Hossain Khan</title>
+<meta name="description" content="Sabbir Hossain Khan: mechanical engineer working on simulation, structures and energy systems.">
+<link rel="stylesheet" href="../css/style.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">Sabbir Hossain Khan</a>
+  <nav><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../assets/Sabbir_Hossain_Khan_CV.pdf">CV</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main class="wrap">
+<div class="crumb"><a href="../index.html#projects">&larr; All projects</a></div>
+<div class="tag" style="color:var(--accent-2);font-weight:600;text-transform:uppercase;font-size:13px;letter-spacing:.04em;margin-top:14px">Thermal systems</div>
+<h1 class="ptitle">Impact of Condenser Cooling Water Temperature on Nuclear Power Plant Performance</h1>
+<div class="meta"><div><b>Course</b>Capstone, MCE 4805 Power Plant Engineering, IUT</div><div><b>When</b>Spring 2023</div><div><b>Team</b>Four students</div><div><b>Tools</b>Python</div></div>
+<article>
+
+<h2>Overview</h2>
+<p>Nuclear plants reject heat to a river, lake or sea. As that water warms, for example with climate change, the condenser runs at a higher pressure, and the turbines produce less work from the same steam. This capstone built a model of a pressurized-water reactor (PWR) plant's secondary circuit to quantify the effect.</p>
+<figure class="fig"><img src="../images/capstone/01-plant-schematic.png" alt="Secondary (Rankine) cycle of the PWR plant modelled." onerror="this.parentElement.classList.add('missing')"><div class="ph">Image slot: images/capstone/01-plant-schematic.png</div><figcaption>Secondary (Rankine) cycle of the PWR plant modelled.</figcaption></figure>
+
+<h2>Approach</h2>
+<p>I wrote a Python heat-balance model covering the high- and low-pressure turbines, the moisture separator and reheater, five feedwater heaters, the deaerator, the condenser and the pumps. Mass and energy balances were applied to every component across 36 cycle states:</p>
+<div class="eq">\[\sum \dot m_{in} = \sum \dot m_{out}, \qquad \dot W_{T} = \sum \dot m\,(h_{in} - h_{out}), \qquad \eta_{th} = \frac{\dot W_{T} - \dot W_{P}}{\dot Q_{in}}\]</div>
+<p>The condenser pressure follows the saturation pressure at the condensing temperature, which rises with the cooling water inlet temperature:</p>
+<div class="eq">\[p_{cond} = p_{sat}\!\left(T_{cw,in} + \Delta T_{cw} + \mathrm{TTD}\right)\]</div>
+<p>Exergy destruction and exergy efficiency equations were set up for every component to locate the largest losses:</p>
+<div class="eq">\[\dot X_{D} = T_0\,\dot S_{gen}, \qquad \eta_{II} = 1 - \frac{\dot X_{D}}{\dot X_{in}}\]</div>
+
+<h2>Results</h2>
+<ul>
+<li>The model's 36 state points (pressure, temperature, enthalpy, entropy, mass flow) matched the reference plant data.</li>
+<li>Sweeping the cooling water inlet temperature from 15 to 30 &deg;C raised the condenser pressure from 0.038 to 0.091 bar, which lowered both power output and thermal efficiency.</li>
+</ul>
+
+</article>
+<p style="margin-top:40px"><a href="../index.html#projects">&larr; Back to all projects</a></p>
+</main>
+<footer><div class="wrap">
+  <span>&copy; 2026 Sabbir Hossain Khan</span>
+  <span><a href="mailto:skhan143@hawk.illinoistech.edu">Email</a> &middot; <a href="https://www.linkedin.com/in/sabbir-hossain-khan-6876b027a">LinkedIn</a> &middot; <a href="https://github.com/sabbirkhan125">GitHub</a></span>
+</div></footer>
+</body></html>
